@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网文情节管理器 - 预览版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9f0 0%, #e8f5e8 100%);
+            min-height: 100vh;
+            color: #2d4a2d;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.1);
+            border-left: 4px solid #2e7d32;
+        }
+
+        .header h1 {
+            color: #2e7d32;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #4a635a;
+            font-size: 16px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(46, 125, 50, 0.1);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .stat-label {
+            color: #4a635a;
+            font-size: 14px;
+        }
+
+        .plot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .plot-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+            border: 1px solid #e8f5e8;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .plot-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.2);
+        }
+
+        .plot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .plot-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .plot-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-planning {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status-writing {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-completed {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .plot-content {
+            color: #4a635a;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .plot-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #f0f9f0;
+            color: #2e7d32;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .plot-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 16px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 网文情节管理器</h1>
+            <p>高效管理你的写作想法和情节逻辑</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">6</div>
+                <div class="stat-label">总情节数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">规划中</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2</div>
+                <div class="stat-label">写作中</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1</div>
+                <div class="stat-label">已完成</div>
+            </div>
+        </div>
+
+        <div class="plot-grid">
+            <div class="plot-card">
+                <div class="plot-header">
+                    <div class="plot-title">主角重生归来</div>
+                    <div class="plot-status status-planning">规划中</div>
+                </div>
+                <div class="plot-content">
+                    主角在前世被背叛后重生到十年前，决心改变命运。这一章需要着重描写主角的心理转变和对未来的规划。
+                </div>
+                <div class="plot-tags">
+                    <span class="tag">重生</span>
+                    <span class="tag">复仇</span>
+                    <span class="tag">第一章</span>
+                </div>
+            </div>
+
+            <div class="plot-card">
+                <div class="plot-header">
+                    <div class="plot-title">遇见关键配角</div>
+                    <div class="plot-status status-writing">写作中</div>
+                </div>
+                <div class="plot-content">
+                    主角在校园中遇见未来的重要盟友，这个角色将在后续剧情中发挥关键作用。需要塑造其独特的性格特点。
+                </div>
+                <div class="plot-tags">
+                    <span class="tag">人物塑造</span>
+                    <span class="tag">第二章</span>
+                    <span class="tag">重要配角</span>
+                </div>
+            </div>
+
+            <div class="plot-card">
+                <div class="plot-header">
+                    <div class="plot-title">第一次危机</div>
+                    <div class="plot-status status-completed">已完成</div>
+                </div>
+                <div class="plot-content">
+                    主角利用前世记忆化解了第一次重大危机，展现了重生者的优势，同时也埋下了更大的悬念。
+                </div>
+                <div class="plot-tags">
+                    <span class="tag">危机</span>
+                    <span class="tag">第三章</span>
+                    <span class="tag">悬念</span>
+                </div>
+            </div>
+
+            <div class="plot-card">
+                <div class="plot-header">
+                    <div class="plot-title">反派初次登场</div>
+                    <div class="plot-status status-planning">规划中</div>
+                </div>
+                <div class="plot-content">
+                    主要反派角色正式登场，需要塑造其强大的气场和与主角之间的对立关系，为后续冲突做铺垫。
+                </div>
+                <div class="plot-tags">
+                    <span class="tag">反派</span>
+                    <span class="tag">第四章</span>
+                    <span class="tag">冲突</span>
+                </div>
+            </div>
+
+            <div class="plot-card">
+                <div class="plot-header">
+                    <div class="plot-title">主角能力觉醒</div>
+                    <div class="plot-status status-writing">写作中</div>
+                </div>
+                <div class="plot-content">
+                    主角在关键时刻觉醒特殊能力，这是故事的重要转折点，需要详细描写觉醒过程和能力特点。
+                </div>
+                <div class="plot-tags">
+                    <span class="tag">能力觉醒</span>
+                    <span class="tag">第五章</span>
+                    <span class="tag">转折点</span>
+                </div>
+            </div>
+
+            <div class="plot-card">
+                <div class="plot-header">
+                    <div class="plot-title">团队组建</div>
+                    <div class="plot-status status-planning">规划中</div>
+                </div>
+                <div class="plot-content">
+                    主角开始组建自己的团队，需要为每个团队成员设计独特的背景故事和能力特点。
+                </div>
+                <div class="plot-tags">
+                    <span class="tag">团队</span>
+                    <span class="tag">第六章</span>
+                    <span class="tag">人物关系</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.plot-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+
+            // 添加一些动态效果
+            setTimeout(() => {
+                cards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
